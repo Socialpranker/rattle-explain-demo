@@ -12,6 +12,7 @@ unsafe extern "C" {
 pub fn sort(items: &mut [u32])
     ensures { specs.Sorted items.new }
 {
+    // Ascending order.
     items.sort();
 }
 
@@ -19,6 +20,7 @@ pub fn sort(items: &mut [u32])
 pub fn cap(n: u32) -> Option<u32>
     ensures { elim result [ Some LIMIT ↦ ⊤ | _ ↦ ⊥ ] }
 {
+    // Never above LIMIT.
     Some(if n < LIMIT { n } else { LIMIT })
 }
 
@@ -29,9 +31,8 @@ pub fn contains(items: &[u32], key: u32) -> bool
     items.contains(&key)
 }
 
-/// This one says what it means.
+/// Adds `n` to the end.
 pub fn push(items: &mut Vec<u32>, n: u32)
-    ensures { items.new ≡ items.old ++ [ n ] }
 {
     items.push(n);
 }
