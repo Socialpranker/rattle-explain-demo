@@ -1,0 +1,5 @@
+rattle-explain-demo
+
+The crate in lists/ is the demo crate of rattle-audit by Dhruvil Darji
+(https://github.com/dhruvildarji/rattle-audit, commit 1ea67c1834baa6639c92830d75514056e64783e3),
+used under the Apache License 2.0. Two doc comments in lists/src/lib.rt were reworded.

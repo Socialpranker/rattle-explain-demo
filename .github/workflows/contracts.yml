@@ -1,0 +1,17 @@
+name: contracts
+on:
+  pull_request:
+permissions:
+  contents: read
+  pull-requests: write   # lets the action post the table as a comment
+jobs:
+  explain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: Socialpranker/rattle-explain@272c1b3f296397af62fd4e69eae9efdda64cbddd
+        with:
+          path: lists
